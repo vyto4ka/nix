@@ -1,11 +1,15 @@
 local home = os.getenv("HOME")
 
--- Перекрываем апстримный input.lua раскладкой us,ru
+-- Перекрываем апстримный input.lua раскладкой us,ru,
+-- отключаем авто-переключение в HDR на полном экране (предупреждение 10-bit на 8-битном eDP-1)
 -- и убираем мыло в XWayland-окнах на OLED 2880x1800 (scale 1.5)
 hl.config({
     input = {
         kb_layout  = "us,ru",
         kb_options = "",
+    },
+    render = {
+        cm_auto_hdr = 0,
     },
     xwayland = {
         force_zero_scaling = true,
