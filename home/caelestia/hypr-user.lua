@@ -177,6 +177,12 @@ hl.bind("SUPER + A", function()
     hl.dispatch(hl.dsp.workspace.toggle_special("ayugram"))
 end)
 
+-- Привязка окон Obsidian к спецворкспейсу special:todo (открывается и сворачивается по Win+R)
+hl.window_rule({
+    match     = { class = "^(md\\.obsidian\\.)?[Oo]bsidian$" },
+    workspace = "special:todo",
+})
+
 -- Однократная первичная инициализация цветовой схемы строго внутри живой D-Bus сессии
 -- (чтобы dconf write успешно выставил тему GTK, иконки и color-scheme)
 hl.on("hyprland.start", function()

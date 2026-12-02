@@ -13,6 +13,20 @@
         "command": ["vesktop"],
         "move": true
       }
+    },
+    "todo": {
+      "todoist": {
+        "enable": false
+      },
+      "obsidian": {
+        "enable": true,
+        "match": [
+          { "class": "obsidian" },
+          { "class": "Obsidian" }
+        ],
+        "command": ["obsidian"],
+        "move": true
+      }
     }
   }
 }

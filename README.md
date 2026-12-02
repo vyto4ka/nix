@@ -50,6 +50,7 @@ sudo reboot
 | `Win + Пробел` | Переключение раскладки `us,ru` |
 | `SUPER + A` | Спецворкспейс AyuGram (`special:ayugram`) |
 | `SUPER + D` | Спецворкспейс Vesktop (`special:communication`) |
+| `SUPER + R` | Спецворкспейс Obsidian (`special:todo`) |
 | `SUPER + T` / `W` / `C` / `E` | Терминал `foot` / Google Chrome / VSCodium / Thunar |
 | `SUPER + SHIFT + Q` | Скриншот области с фризом экрана в буфер обмена (`hyprshot`) |
 | `SUPER + SHIFT + B` | Включить или выключить блюр Hyprland |
