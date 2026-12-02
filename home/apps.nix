@@ -21,6 +21,7 @@ in
     antigravity-hub
     antigravity-ide
     antigravity-cli
+    gemini-cli-bin
     inputs.vysh.packages.${system}.default
     bitwarden-desktop
     obsidian

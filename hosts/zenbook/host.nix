@@ -5,7 +5,10 @@
 
   nixpkgs = {
     hostPlatform = "x86_64-linux";
-    config.allowUnfree = true;
+    config = {
+      allowUnfree = true;
+      problems.handlers.gemini-cli-bin.removal = "ignore";
+    };
   };
 
   nix = {
