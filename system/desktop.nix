@@ -62,6 +62,7 @@
         "nggfkkbmogmadfoikakkfegkoilfcfao" # Lumno (Command Bar и копирование URL)
         "mnjggcdmjocbbbhaepdhchncahnbgone" # SponsorBlock
         "hnafhkjheookmokbkpnfpmemlppjdgoi" # Allow Right-Click (ПКМ и копирование на любых сайтах)
+        "fdpohaocaechififmbbbbbknoalclacl" # GoFullPage (полноразмерный скриншот веб-страницы)
         "hcmdppfhmmicinapmebikpefpecjhbhp" # Hatsune Miku (тема Chrome и обои новой вкладки)
       ];
       extraOpts = {
