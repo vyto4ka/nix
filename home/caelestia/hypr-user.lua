@@ -183,6 +183,12 @@ hl.window_rule({
     workspace = "special:todo",
 })
 
+-- Компактное плавающее окно Cisco Secure Client (vpnui и диалог SSO acwebhelper)
+hl.window_rule({
+    match = { class = "^(com\\.cisco\\.|vpnui$|acwebhelper$)" },
+    float = true,
+})
+
 -- Однократная первичная инициализация цветовой схемы строго внутри живой D-Bus сессии
 -- (чтобы dconf write успешно выставил тему GTK, иконки и color-scheme)
 hl.on("hyprland.start", function()

@@ -30,6 +30,7 @@
       libuuid
       libva
       libxkbcommon
+      libxml2_13
       mesa
       nspr
       nss

@@ -5,6 +5,7 @@
     ./hardware/amd.nix
     ./desktop.nix
     ./network.nix
+    ./cisco-vpn.nix
     ./audio.nix
     ./locale.nix
     ./users.nix

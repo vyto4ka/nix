@@ -10,7 +10,7 @@
 - **Терминал и шелл:** `foot`, `fish` (`starship`, `zoxide`, `eza`, `direnv`, `forgit`, `fastfetch` с логотипом NixOwOS), `neovim`, `lazygit`, `btop`.
 - **Приложения:** Google Chrome (с декларативными расширениями), Zen Browser, VSCodium, vysh, AyuGram, Vesktop (нативный Wayland с PipeWire-захватом экрана), Bitwarden, Obsidian, OnlyOffice, LibreOffice, Okular, Thunderbird, qimgv, VLC, Thunar.
 - **Ноутбук и мониторы:** `asusd` с лимитом заряда 80%, `power-profiles-daemon`, фикс OLED Panel Replay (`amdgpu.dcdebugmask=0x400`), демон `hyprdynamicmonitors` с профилями для внешнего дока и режима Clamshell.
-- **Сеть и VPN:** Keqdroid (TUN через `polkit` и `hyprpolkitagent`) и Cisco AnyConnect (`networkmanager-openconnect` с WebKitGTK SSO). Оба туннеля работают одновременно (`checkReversePath = "loose"` + `systemd-resolved`).
+- **Сеть и VPN:** Keqdroid (TUN через `polkit` и `hyprpolkitagent`) и Cisco AnyConnect — как через родной клиент `Cisco Secure Client` (`vpnui` + `vpnagentd`), так и через `networkmanager-openconnect` с WebKitGTK SSO. Оба туннеля работают одновременно (`checkReversePath = "loose"` + `systemd-resolved`).
 - **Живые конфиги:** файлы из `config/` и `home/caelestia/` подключаются в `~/.config/` живыми симлинками (`mkOutOfStoreSymlink`). Правки уже отслеживаемых файлов применяются сразу без пересборки, для новых файлов достаточно `git add` и `nrs`.
 
 ## Установка на чистую NixOS
