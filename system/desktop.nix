@@ -42,8 +42,22 @@
     # Запись экрана без pkexec (создаёт /run/wrappers/bin/gsr-kms-server с cap_sys_admin+ep)
     gpu-screen-recorder.enable = true;
 
-    # Файловый менеджер Thunar и инфраструктура настроек
-    dconf.enable = true;
+    # Файловый менеджер Thunar и инфраструктура настроек (жёстко фиксируем prefer-dark в dconf)
+    dconf = {
+      enable = true;
+      profiles.user.databases = [
+        {
+          settings."org/gnome/desktop/interface" = {
+            color-scheme = "prefer-dark";
+            gtk-theme = "adw-gtk3-dark";
+            icon-theme = "Papirus-Dark";
+          };
+          locks = [
+            "/org/gnome/desktop/interface/color-scheme"
+          ];
+        }
+      ];
+    };
     xfconf.enable = true;
     thunar = {
       enable = true;
@@ -105,6 +119,7 @@
         "gtk"
       ];
       "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
       "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
       "org.freedesktop.impl.portal.Screenshot" = [ "hyprland" ];
     };

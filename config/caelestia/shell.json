@@ -50,5 +50,8 @@
   },
   "paths": {
     "wallpaperDir": "~/Изображения/Wallpapers"
+  },
+  "services": {
+    "smartScheme": false
   }
 }

@@ -189,11 +189,13 @@ hl.window_rule({
     float = true,
 })
 
--- Однократная первичная инициализация цветовой схемы строго внутри живой D-Bus сессии
--- (чтобы dconf write успешно выставил тему GTK, иконки и color-scheme)
+-- Инициализация и удержание тёмной цветовой схемы Caelestia внутри живой D-Bus сессии
 hl.on("hyprland.start", function()
     hl.exec_cmd("xdg-user-dirs-update")
     hl.exec_cmd(
-        'test -f "${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json" || caelestia scheme set -n caelestia'
+        'state="${XDG_STATE_HOME:-$HOME/.local/state}/caelestia/scheme.json"; '
+            .. 'if [ ! -f "$state" ]; then caelestia scheme set -n caelestia -m dark; '
+            .. 'elif grep -Eq \'"mode":[[:space:]]*"light"\' "$state"; then '
+            .. 'caelestia scheme set -m dark || caelestia scheme set -n caelestia -m dark; fi'
     )
 end)
