@@ -16,6 +16,7 @@ alias nrs 'nh os switch ~/nixos-config --hostname zenbook'
 alias nrb 'nh os boot ~/nixos-config --hostname zenbook'
 alias nru '~/nixos-config/scripts/update.sh'
 alias nrc '~/nixos-config/scripts/update.sh --caelestia'
+alias nra '~/nixos-config/scripts/update.sh --apps'
 
 function blur --description 'Управление блюром Hyprland: blur [on|off|reset|<size> [passes]]'
     if test (count $argv) -eq 0

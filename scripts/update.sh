@@ -7,11 +7,12 @@ ACTION="switch"
 
 usage() {
   cat <<'EOF'
-Использование: ./scripts/update.sh [--all | --caelestia] [--switch | --boot]
+Использование: ./scripts/update.sh [--all | --caelestia | --apps] [--switch | --boot]
 
 Опции:
   --all        Обновить все инпуты флейка (включая синхронное обновление caelestia-shell и caelestia-dots) [по умолчанию]
   --caelestia  Синхронно обновить только caelestia-shell и caelestia-dots
+  --apps       Обновить только vysh и keqdroid
   --switch     Применить конфигурацию немедленно через nh os switch [по умолчанию]
   --boot       Применить конфигурацию для следующей загрузки через nh os boot
 EOF
@@ -21,6 +22,7 @@ while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --all) MODE="all" ;;
     --caelestia) MODE="caelestia" ;;
+    --apps) MODE="apps" ;;
     --switch) ACTION="switch" ;;
     --boot) ACTION="boot" ;;
     -h|--help)
@@ -36,13 +38,20 @@ while [[ "$#" -gt 0 ]]; do
   shift
 done
 
-if [[ "${MODE}" == "caelestia" ]]; then
-  printf '[update] Синхронное обновление caelestia-shell и caelestia-dots...\n'
-  nix flake update caelestia-shell caelestia-dots --flake "${REPO_DIR}"
-else
-  printf '[update] Обновление всех инпутов флейка...\n'
-  nix flake update --flake "${REPO_DIR}"
-fi
+case "${MODE}" in
+  caelestia)
+    printf '[update] Синхронное обновление caelestia-shell и caelestia-dots...\n'
+    nix flake update caelestia-shell caelestia-dots --flake "${REPO_DIR}"
+    ;;
+  apps)
+    printf '[update] Обновление vysh и keqdroid...\n'
+    nix flake update vysh keqdroid --flake "${REPO_DIR}"
+    ;;
+  *)
+    printf '[update] Обновление всех инпутов флейка...\n'
+    nix flake update --flake "${REPO_DIR}"
+    ;;
+esac
 
 # Убеждаемся, что локальные файлы хоста остаются видимыми для дерева Flakes
 for local_file in \

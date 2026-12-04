@@ -38,6 +38,7 @@ sudo reboot
 | `nrb` | Собрать поколение на следующую загрузку (`nh os boot ~/nixos-config --hostname zenbook`) |
 | `nru` | Обновить все инпуты флейка и пересобрать систему (`scripts/update.sh`) |
 | `nrc` | Синхронно обновить только `caelestia-shell` и `caelestia-dots` (`scripts/update.sh --caelestia`) |
+| `nra` | Обновить только `vysh` и `keqdroid` (`scripts/update.sh --apps`) |
 | `blur [on\|off\|reset\|<size> [passes]]` | Переключить или подстроить блюр Hyprland на лету (без аргументов инвертирует состояние) |
 | `eco [on\|60\|off]` | Энергосбережение: `on` гасит блюр/тени и включает `power-saver`, `60` дополнительно ставит `eDP-1` на 60 Гц, `off` возвращает `balanced` и сбрасывает конфиг Hyprland |
 | `, <cmd>` | Разовый запуск любого пакета из `nixpkgs` без установки (`nix-index-database` / `comma`) |
