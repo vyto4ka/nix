@@ -42,7 +42,7 @@
     # Запись экрана без pkexec (создаёт /run/wrappers/bin/gsr-kms-server с cap_sys_admin+ep)
     gpu-screen-recorder.enable = true;
 
-    # Файловый менеджер Thunar и инфраструктура настроек (жёстко фиксируем prefer-dark в dconf)
+    # Файловый менеджер Thunar и инфраструктура настроек (тёмная тема по умолчанию в dconf без блокировки)
     dconf = {
       enable = true;
       profiles.user.databases = [
@@ -52,9 +52,6 @@
             gtk-theme = "adw-gtk3-dark";
             icon-theme = "Papirus-Dark";
           };
-          locks = [
-            "/org/gnome/desktop/interface/color-scheme"
-          ];
         }
       ];
     };

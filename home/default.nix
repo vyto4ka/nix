@@ -69,19 +69,5 @@
         force_shm = true
       }
     '';
-
-    "gtk-3.0/settings.ini".text = ''
-      [Settings]
-      gtk-application-prefer-dark-theme=1
-      gtk-theme-name=adw-gtk3-dark
-      gtk-icon-theme-name=Papirus-Dark
-    '';
-
-    "gtk-4.0/settings.ini".text = ''
-      [Settings]
-      gtk-application-prefer-dark-theme=1
-      gtk-theme-name=adw-gtk3-dark
-      gtk-icon-theme-name=Papirus-Dark
-    '';
   };
 }

@@ -215,16 +215,5 @@ in
         install -m 0644 "$f" "$HOME/.config/Thunar/$base"
       fi
     done
-
-    if [ -f "$HOME/.local/state/caelestia/scheme.json" ] \
-      && ${pkgs.gnugrep}/bin/grep -Eq '"mode":[[:space:]]*"light"' "$HOME/.local/state/caelestia/scheme.json"; then
-      if [ -S "/run/user/$(id -u)/bus" ]; then
-        DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus" \
-          "${config.programs.caelestia.cli.package}/bin/caelestia" scheme set -m dark >/dev/null 2>&1 \
-          || DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus" \
-            "${config.programs.caelestia.cli.package}/bin/caelestia" scheme set -n caelestia -m dark >/dev/null 2>&1 \
-          || true
-      fi
-    fi
   '';
 }
