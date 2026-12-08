@@ -97,10 +97,27 @@
     pam.services.sddm.enableGnomeKeyring = true;
   };
 
-  # Автоперезапуск пользовательского агента polkit после пересборки polkit.service
-  systemd.services.polkit.serviceConfig.ExecStartPost = [
-    "-${pkgs.systemd}/bin/systemctl --machine=vyto4ka@.host --user try-restart hyprpolkitagent.service"
-  ];
+  # Перезапуск пользовательского агента polkit после каждого рестарта polkit.service:
+  # вынесен в отдельный юнит без песочницы polkit.service (User=polkituser / NoNewPrivileges),
+  # т.к. hyprpolkitagent 0.2.0 не перерегистрируется сам после перезапуска polkitd.
+  systemd.services.polkit-restart-agent = {
+    description = "Restart user hyprpolkitagent after polkitd restart";
+    after = [ "polkit.service" ];
+    wantedBy = [ "polkit.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "vyto4ka";
+    };
+    script = ''
+      uid="$(${pkgs.coreutils}/bin/id -u)"
+      runtime_dir="/run/user/$uid"
+      if [ -S "$runtime_dir/bus" ]; then
+        export XDG_RUNTIME_DIR="$runtime_dir"
+        export DBUS_SESSION_BUS_ADDRESS="unix:path=$runtime_dir/bus"
+        ${pkgs.systemd}/bin/systemctl --user restart hyprpolkitagent.service || true
+      fi
+    '';
+  };
 
   # Явная маршрутизация XDG Desktop Portals для сессии Hyprland
   xdg.portal = {
