@@ -50,5 +50,9 @@
   },
   "paths": {
     "wallpaperDir": "~/Изображения/Wallpapers"
+  },
+  "services": {
+    "weatherLocation": "Moscow",
+    "weatherUnits": "Celsius"
   }
 }
