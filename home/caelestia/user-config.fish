@@ -53,18 +53,19 @@ function blur --description 'Управление блюром Hyprland: blur [o
 end
 
 function eco --description 'Эко-режим: eco [on|60|off]'
+    set -l ppd_args set-property org.freedesktop.UPower.PowerProfiles /org/freedesktop/UPower/PowerProfiles org.freedesktop.UPower.PowerProfiles ActiveProfile s
     switch "$argv[1]"
         case off
             hyprctl reload >/dev/null
-            powerprofilesctl set balanced
+            busctl $ppd_args balanced
             echo 'Эко-режим: выключен (balanced + конфиг Hyprland)'
         case 60
             hyprctl eval 'hl.config({ decoration = { blur = { enabled = false }, shadow = { enabled = false } } }); hl.monitor({ output = "eDP-1", mode = "2880x1800@60", position = "auto", scale = 1.5 })' >/dev/null
-            powerprofilesctl set power-saver
+            busctl $ppd_args power-saver
             echo 'Эко-режим: максимум (без блюра/теней, 60 Гц, power-saver)'
         case '' on
             hyprctl eval 'hl.config({ decoration = { blur = { enabled = false }, shadow = { enabled = false } } })' >/dev/null
-            powerprofilesctl set power-saver
+            busctl $ppd_args power-saver
             echo 'Эко-режим: включён (без блюра/теней, power-saver)'
         case '*'
             echo 'Использование: eco [on|60|off]'
