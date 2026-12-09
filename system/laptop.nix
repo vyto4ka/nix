@@ -75,6 +75,8 @@
     '';
 
     logind.settings.Login = {
+      HandlePowerKey = "suspend";
+      HandlePowerKeyLongPress = "poweroff";
       HandleLidSwitch = "suspend";
       HandleLidSwitchDocked = "ignore";
       HandleLidSwitchExternalPower = "ignore";
