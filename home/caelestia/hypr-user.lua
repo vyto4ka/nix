@@ -192,13 +192,14 @@ hl.window_rule({
 
 -- «Картинка в картинке» (Chrome / Zen в русской локали):
 -- апстримный rules.lua матчит только английский заголовок Picture-in-Picture,
--- из-за чего окно не закрепляется (pin), уезжает с воркспейсами и уходит под special:ayugram
+-- из-за чего окно не закрепляется (pin), уезжает с воркспейсами и уходит под special:ayugram.
+-- keep_aspect_ratio сознательно не включаем: в Hyprland оно фиксирует текущий прямоугольник окна
+-- (а не пропорции видео) и ломает сжатие за одну грань.
 hl.window_rule({
-    match             = { title = "^(К|к)артинка в (К|к)артинке$" },
-    move              = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)",
-    float             = true,
-    pin               = true,
-    keep_aspect_ratio = true,
+    match = { title = "^(К|к)артинка в (К|к)артинке$" },
+    move  = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)",
+    float = true,
+    pin   = true,
 })
 
 local function is_pip_window(w)
