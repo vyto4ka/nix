@@ -190,6 +190,55 @@ hl.window_rule({
     float = true,
 })
 
+-- «Картинка в картинке» (Chrome / Zen в русской локали):
+-- апстримный rules.lua матчит только английский заголовок Picture-in-Picture,
+-- из-за чего окно не закрепляется (pin), уезжает с воркспейсами и уходит под special:ayugram
+hl.window_rule({
+    match             = { title = "^(К|к)артинка в (К|к)артинке$" },
+    move              = "(monitor_w*0.98-window_w) (monitor_h*0.97-window_h)",
+    float             = true,
+    pin               = true,
+    keep_aspect_ratio = true,
+})
+
+local function is_pip_window(w)
+    if not w or not w.title then
+        return false
+    end
+    return w.title == "Картинка в картинке"
+        or w.title == "Картинка в Картинке"
+        or w.title:match("^Picture[- ]in[- ][Pp]icture$") ~= nil
+end
+
+-- Гарантируем pin и вывод со special-воркспейса (если PiP открыли поверх special:ayugram,
+-- сменили заголовок после открытия или окно уже открыто на момент hyprctl reload)
+local function ensure_pip_pinned(w)
+    if not is_pip_window(w) then
+        return
+    end
+    if not w.floating then
+        hl.dispatch(hl.dsp.window.float({ action = "on", window = w }))
+    end
+    if not w.pinned then
+        hl.dispatch(hl.dsp.window.pin({ action = "on", window = w }))
+    end
+    if w.workspace and w.workspace.special and w.monitor and w.monitor.active_workspace then
+        hl.dispatch(hl.dsp.window.move({
+            window    = w,
+            workspace = w.monitor.active_workspace,
+            follow    = false,
+        }))
+    end
+end
+
+hl.on("window.open", ensure_pip_pinned)
+hl.on("window.title", ensure_pip_pinned)
+hl.on("config.reloaded", function()
+    for _, w in ipairs(hl.get_windows() or {}) do
+        ensure_pip_pinned(w)
+    end
+end)
+
 -- Однократная первичная инициализация цветовой схемы строго внутри живой D-Bus сессии
 -- (чтобы dconf write успешно выставил тему GTK, иконки и color-scheme)
 hl.on("hyprland.start", function()
