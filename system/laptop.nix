@@ -69,9 +69,11 @@
       };
     };
 
-    # Нативный лимит заряда батареи 80% через драйвер ядра asus-nb-wmi (без asusd)
+    # Нативный лимит заряда батареи 80% через драйвер ядра asus-nb-wmi (без asusd).
+    # Строго ACTION=="add" (не change): запись в charge_control_end_threshold сама порождает
+    # uevent change на BAT0 и при add|change уводит udev/upowerd в бесконечный цикл (~80 Гц).
     udev.extraRules = ''
-      ACTION=="add|change", SUBSYSTEM=="power_supply", KERNEL=="BAT0", ATTR{charge_control_end_threshold}="80"
+      ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="BAT0", TEST=="charge_control_end_threshold", ATTR{charge_control_end_threshold}!="80", ATTR{charge_control_end_threshold}="80"
     '';
 
     logind.settings.Login = {
